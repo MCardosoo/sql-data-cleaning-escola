@@ -35,6 +35,15 @@ UPDATE stg_alunos
 SET status = 'Ativo'
 WHERE status IS NULL
 
+-- Tratando alunos que estão com data de cancelamento e ainda estão ativos
+SELECT nome, status, data_cancelamento
+FROM stg_alunos
+WHERE data_cancelamento IS NOT NULL AND status = 'Ativo'
+
+UPDATE stg_alunos
+SET status = 'Cancelado'
+WHERE data_cancelamento IS NOT NULL AND status = 'Ativo'
+
 
 
 
