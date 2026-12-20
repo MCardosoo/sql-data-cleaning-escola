@@ -4,6 +4,9 @@
 SELECT *
 FROM stg_alunos
 
+SELECT nome, turma, status
+FROM stg_alunos
+
 -- Verificando se há espaços vazios
 SELECT nome, turma, status, 
 	LENGTH(nome) as qtd_nome, 
@@ -23,6 +26,18 @@ SET turma = INITCAP(TRIM(turma))
 
 UPDATE stg_alunos
 SET status = INITCAP(TRIM(status))
+
+-- Trantando e investigando alunos que estão com status null
+SELECT status, data_cancelamento, data_matricula
+FROM stg_alunos
+
+UPDATE stg_alunos
+SET status = 'Ativo'
+WHERE status IS NULL
+
+
+
+
 
 
 
